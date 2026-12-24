@@ -43,5 +43,59 @@ public class Player {
         this.inscriptions = new HashSet<>();
     }
 
+    public Long getId() {
+        return id;
+    }
 
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public LocalDate getRegistrationDate() {
+        return registrationDate;
+    }
+
+    public void setRegistrationDate(LocalDate registrationDate) {
+        this.registrationDate = registrationDate;
+    }
+
+    public Address getDireccion() {
+        return direccion;
+    }
+
+    public void setDireccion(Address direccion) {
+        this.direccion = direccion;
+    }
+
+    public Game getJuegoFavorito() {
+        return juegoFavorito;
+    }
+
+    public void setJuegoFavorito(Game juegoFavorito) {
+        this.juegoFavorito = juegoFavorito;
+    }
+
+    public Set<Inscription> getInscriptions() {
+        return inscriptions;
+    }
+
+    public void setInscriptions(Set<Inscription> inscriptions) {
+        this.inscriptions = inscriptions;
+    }
 }
