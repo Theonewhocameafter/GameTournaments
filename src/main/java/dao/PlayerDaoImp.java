@@ -35,12 +35,10 @@ public class PlayerDaoImp implements PlayerDao {
                 managed = session.merge(player);
             }
 
-            session.flush();
-
             tx.commit();
             return managed;
         } catch (RuntimeException e) {
-            if (tx != null) {
+            if (tx != null && tx.isActive()) {
                 tx.rollback();
             }
             throw e;
@@ -76,11 +74,13 @@ public class PlayerDaoImp implements PlayerDao {
     @Override
     public Optional<Player> findByName(String name) {
 
-        if(name == null) {
-            throw new IllegalArgumentException("name no puede ser null");
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("name no puede ser null o vacío");
         }
 
+
         try(Session session = sessionFactory.openSession()) {
+            session.setDefaultReadOnly(true);
 
             return session.createSelectionQuery("select p from Player p where p.name = :name", Player.class)
                     .setParameter("name", name)
@@ -92,7 +92,7 @@ public class PlayerDaoImp implements PlayerDao {
     @Override
     public void delete(Long id) {
         if (id == null) {
-            throw new IllegalArgumentException("player no puede ser null");
+            throw new IllegalArgumentException("id no puede ser null");
         }
 
         Transaction tx = null;
@@ -105,11 +105,10 @@ public class PlayerDaoImp implements PlayerDao {
                 session.remove(player);
             }
 
-            session.flush();
             tx.commit();
 
         } catch (RuntimeException e){
-            if (tx != null) {
+            if (tx != null && tx.isActive()) {
                 tx.rollback();
             }
             throw e;
