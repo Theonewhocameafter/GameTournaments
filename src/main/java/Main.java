@@ -200,7 +200,7 @@ private static long readLong(String prompt) {
 private static BigDecimal readBigDecimal(String prompt) {
     return new BigDecimal(readLine(prompt));
 }
-
+// ignore
 private static boolean readBoolean(String prompt) {
     return readLine(prompt).equalsIgnoreCase("s");
 }
