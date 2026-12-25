@@ -7,6 +7,8 @@ import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
+import java.util.concurrent.locks.ReadWriteLock;
+import java.util.concurrent.locks.ReentrantReadWriteLock;
 
 @Entity
 @Table(name = "tournaments")
@@ -39,14 +41,21 @@ public class Tournament {
     protected Tournament() {
     }
 
-    public Tournament(Long id, String name, LocalDate date,
+    public Tournament(String name, LocalDate date,
                       BigDecimal cuota, int availableSpots, Game game) {
-        this.id = id;
         this.name = name;
         this.date = date;
         this.cuota = cuota;
         this.availableSpots = availableSpots;
         this.game = game;
+    }
+
+    public void reserveSpot() {
+        if (availableSpots <= 0) {
+            throw new IllegalStateException("No quedan plazas disponibles");
+        }
+
+        availableSpots--;
     }
 
     public Long getId() {
