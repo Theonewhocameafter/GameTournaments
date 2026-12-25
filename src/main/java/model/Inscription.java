@@ -3,7 +3,6 @@ package model;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
-import java.util.Objects;
 
 @Entity
 @Table(name = "inscriptions", uniqueConstraints = @UniqueConstraint(columnNames = {"player_id", "tournament_id"}))
@@ -14,27 +13,28 @@ public class Inscription {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name="player_id", nullable = false)
+    @JoinColumn(name = "player_id", nullable = false)
     private Player player;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name="tournament_id", nullable = false)
+    @JoinColumn(name = "tournament_id", nullable = false)
     private Tournament tournament;
 
-    @Column(name= "registration_date", nullable = false)
+    @Column(name = "registration_date", nullable = false)
     private LocalDate registrationDate;
 
     @Column(nullable = false)
-    private boolean isPayed;
+    private boolean paid;
 
     protected Inscription() {
     }
 
-    public Inscription(Long id, Player player, LocalDate registrationDate, boolean isPayed) {
-        this.id = id;
+    public Inscription(Player player, Tournament tournament,
+                       LocalDate registrationDate, boolean paid) {
         this.player = player;
+        this.tournament = tournament;
         this.registrationDate = registrationDate;
-        this.isPayed = isPayed;
+        this.paid = paid;
     }
 
     public Long getId() {
@@ -69,11 +69,11 @@ public class Inscription {
         this.registrationDate = registrationDate;
     }
 
-    public boolean isPayed() {
-        return isPayed;
+    public boolean isPaid() {
+        return paid;
     }
 
-    public void setPayed(boolean payed) {
-        isPayed = payed;
+    public void setPaid(boolean payed) {
+        paid = payed;
     }
 }

@@ -28,8 +28,7 @@ public class Game {
     protected Game(){
     }
 
-    public Game(Long id, String name, GameCathegory cathegory, BigDecimal rentalPrice) {
-        this.id = id;
+    public Game(String name, GameCathegory cathegory, BigDecimal rentalPrice) {
         this.name = name;
         this.cathegory = cathegory;
         this.rentalPrice = rentalPrice;

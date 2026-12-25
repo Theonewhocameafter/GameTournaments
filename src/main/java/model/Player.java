@@ -35,8 +35,7 @@ public class Player {
 
     protected Player(){}
 
-    public Player(Long id, String name, Address direccion, Game juegoFavorito) {
-        this.id = id;
+    public Player(String name, Address direccion, Game juegoFavorito) {
         this.name = name;
         this.direccion = direccion;
         this.juegoFavorito = juegoFavorito;
