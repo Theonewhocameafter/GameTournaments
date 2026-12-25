@@ -15,8 +15,13 @@
         <property name="hibernate.format_sql">true</property>
 
         <!-- Clases anotadas que forman parte del modelo -->
-
         <!-- <mapping class="modelo.Alumno"/> -->
+        <mapping class="model.Player"/>
+        <mapping class="model.Tournament"/>
+        <mapping class="model.Game"/>
+        <mapping class="model.Inscription"/>
+        <mapping class="model.Player"/>
+
 
     </session-factory>
 </hibernate-configuration>
